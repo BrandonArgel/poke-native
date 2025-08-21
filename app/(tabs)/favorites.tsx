@@ -6,7 +6,7 @@ export const Favorites = () => {
   const { favorites } = usePokemonDetailStore();
 
   return (
-    <View>
+    <View style={{ flex: 1 }}>
       <FlatList
         data={favorites}
         numColumns={2}

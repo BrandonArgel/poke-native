@@ -1,12 +1,12 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from "react";
 
-import { getPokeApi, getPokemonDetailsByUrlApi } from '@/chore/api/pokeApi';
-import { PokeApiResponseType, PokemonUrlType } from '@/utils/types/ApiTypes';
-import { PokemonData, PokemonFinalData } from '@/utils/types/PokeTypes';
+import { getPokeApi, getPokemonDetailsByUrlApi } from "@/chore/api/pokeApi";
+import { PokeApiResponseType, PokemonUrlType } from "@/utils/types/ApiTypes";
+import { PokemonData, PokemonFinalData } from "@/utils/types/PokeTypes";
 
 export const useLoadPokemons = () => {
   const [pokemons, setPokemons] = useState<PokemonFinalData[]>([]);
-  const [nextUrl, setNextUrl] = useState<string>('');
+  const [nextUrl, setNextUrl] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(false);
 
   useEffect(() => {
@@ -28,23 +28,23 @@ export const useLoadPokemons = () => {
           pokemon.url
         );
 
-        const parts = pokemon.url.split('/');
+        const parts = pokemon.url.split("/");
         const numberId = parts[parts.length - 2];
 
         pokemonsArray.push({
-          number: !!numberId ? numberId : '',
+          number: !!numberId ? numberId : "",
           id: pokemonDetails.id,
           name: pokemonDetails.name,
-          types: pokemonDetails.types[0].type.name,
+          types: [pokemonDetails.types[0].type.name],
           order: pokemonDetails.order,
           image:
-            pokemonDetails.sprites.other['home'].front_default || undefined,
+            pokemonDetails.sprites.other["home"].front_default || undefined,
         });
       }
 
       setPokemons((currentPokemons) => [...currentPokemons, ...pokemonsArray]);
     } catch (error) {
-      console.error('Error loading pokemons:', error);
+      console.error("Error loading pokemons:", error);
     } finally {
       setLoading(false);
     }

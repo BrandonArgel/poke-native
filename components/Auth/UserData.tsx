@@ -1,4 +1,5 @@
 import { useAuthStore } from "@/store/authStore";
+import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import { showSuccessMessage } from "@/utils/showMessage";
 import { Button, StyleSheet, Text, View } from "react-native";
 import { ItemMenu } from "./ItemMenu";
@@ -6,6 +7,7 @@ import { ItemMenu } from "./ItemMenu";
 export const UserData = () => {
   const { clearAuthData } = useAuthStore();
   const { authData } = useAuthStore((state) => state);
+  const { favorites } = usePokemonDetailStore();
 
   const logout = () => {
     clearAuthData();
@@ -24,7 +26,10 @@ export const UserData = () => {
         <ItemMenu title="Nombre" text={`${authData?.firstName}`} />
         <ItemMenu title="Username" text={`${authData?.username}`} />
         <ItemMenu title="Email" text={`${authData?.email}`} />
-        <ItemMenu title="Total Favoritos" text={"0 pokemons"} />
+        <ItemMenu
+          title="Total Favoritos"
+          text={`${favorites.length} pokemons`}
+        />
       </View>
 
       <View style={styles.logoutButtonContainer}>

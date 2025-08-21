@@ -7,7 +7,7 @@ import { useAuthStore } from "@/store/authStore";
 const Account = () => {
   const { authData } = useAuthStore((state) => state);
 
-  return <View>{authData ? <UserData /> : <LoginForm />}</View>;
+  return <View style={{ flex: 1 }}>{authData ? <UserData /> : <LoginForm />}</View>;
 };
 
 export default Account;

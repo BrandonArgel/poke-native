@@ -1,12 +1,11 @@
-import { useRouter } from 'expo-router';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from "expo-router";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
-import { capitalize } from '@/utils/capitalize';
-import { getColourByPokemonType } from '@/utils/getColorByPokemonType';
-import { PokemonFinalData } from '@/utils/types/PokeTypes';
+import { capitalize } from "@/utils/capitalize";
+import { getColourByPokemonType } from "@/utils/getColorByPokemonType";
+import { PokemonFinalData } from "@/utils/types/PokeTypes";
 
 const PokemonCard: React.FC<PokemonFinalData> = ({ ...PokemonFinalData }) => {
-  console.log('PokemonCard Render:', PokemonFinalData);
   const router = useRouter();
 
   const PokemonColor: string = getColourByPokemonType(
@@ -16,9 +15,9 @@ const PokemonCard: React.FC<PokemonFinalData> = ({ ...PokemonFinalData }) => {
 
   const goToPokemon = () => {
     router.push({
-      pathname: '/pokemon/[id]',
+      pathname: "/pokemon/[id]",
       params: {
-        id: PokemonFinalData?.number ?? '',
+        id: PokemonFinalData?.number ?? "",
       },
     });
   };
@@ -28,14 +27,16 @@ const PokemonCard: React.FC<PokemonFinalData> = ({ ...PokemonFinalData }) => {
         <View style={bgStyles}>
           {PokemonFinalData.image && (
             <View style={styles.ImageWrapper}>
-              <Image
-                source={{ uri: PokemonFinalData.image }}
-                style={styles.Image}
-              />
+              <View style={styles.ImageBackground}>
+                <Image
+                  source={{ uri: PokemonFinalData.image }}
+                  style={styles.Image}
+                />
+              </View>
             </View>
           )}
           <Text style={styles.PokemonText}>
-            #{`${PokemonFinalData.order}`.padStart(3, '0')} {''}
+            #{`${PokemonFinalData.order}`.padStart(3, "0")} {""}
             <strong> {capitalize(PokemonFinalData.name)} </strong>
           </Text>
         </View>
@@ -47,37 +48,39 @@ const PokemonCard: React.FC<PokemonFinalData> = ({ ...PokemonFinalData }) => {
 const styles = StyleSheet.create({
   MainContainer: {
     flex: 1,
-    height: 130,
-    width: 130,
     margin: 3,
   },
   PokemonSecondaryContainer: {
     flex: 1,
-    backgroundColor: 'white',
+    backgroundColor: "white",
     borderRadius: 6,
   },
   ImageWrapper: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   Image: {
-    marginTop: 81,
-    width: 90,
-    height: 90,
+    display: "flex",
+    width: 120,
+    height: 120,
+    filter: "drop-shadow(0 5px 5px rgba(0, 0, 0, 0.25))",
+  },
+  ImageBackground: {
+    backgroundColor: "#FFFFFF55",
+    borderRadius: "50%",
+    padding: 15,
   },
   PokemonText: {
-    color: 'white',
-    textAlign: 'center',
+    color: "white",
+    textAlign: "center",
     fontSize: 15,
-    paddingTop: 96,
-    paddingBottom: 1,
   },
   Background: {
     flex: 1,
     borderRadius: 6,
     padding: 10,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
 });
 

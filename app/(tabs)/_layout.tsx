@@ -56,7 +56,7 @@ const RenderImage = () => {
     // require solo acepta rutas estáticas
     <Image
       source={pokeImage || require("../../assets/images/pokeball.png")}
-      style={{ width: 65, height: 67, top: -21 }}
+      style={{ width: 65, height: 65, top: -17 }}
     />
   );
 };
