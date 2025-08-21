@@ -1,0 +1,72 @@
+import { useCallback, useEffect, useState } from "react";
+
+import { getPokemonDetailsById } from "@/chore/api/pokeApi";
+import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
+import {
+  PokemonExtendedData,
+  PokemonFinalExtendedData,
+} from "@/utils/types/PokeTypes";
+
+export const useLoadSinglePokemon = (id: string) => {
+  const { currentPokemonData, setPokemonData, clearPokemonData } =
+    usePokemonDetailStore();
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const sameIdAsCurrentPokemon = currentPokemonData?.id === Number(id);
+
+  const loadSinglePokemon = useCallback(
+    async (pokemonId: string) => {
+      if (!pokemonId) {
+        clearPokemonData();
+        return;
+      }
+
+      if (sameIdAsCurrentPokemon) {
+        setLoading(false);
+        return;
+      } else if (currentPokemonData) {
+        clearPokemonData();
+      }
+
+      setError(null);
+
+      try {
+        const response: PokemonExtendedData = await getPokemonDetailsById(
+          pokemonId
+        );
+        let pokemonsArray: PokemonFinalExtendedData = {
+          id: response.id,
+          name: response.name,
+          types: response.types.map((typeInfo) => typeInfo.type.name),
+          order: response.order,
+          image: response.sprites.other["home"].front_default || undefined,
+          height: response.height,
+          weight: response.weight,
+          cries: response.cries?.latest,
+          stats: response.stats,
+        };
+
+        setPokemonData(pokemonsArray);
+      } catch (error) {
+        console.error("Error loading pokemons:", error);
+        setError("Error al cargar la info del Pokémon");
+        clearPokemonData();
+      } finally {
+        setLoading(false);
+      }
+    },
+    [
+      sameIdAsCurrentPokemon,
+      currentPokemonData,
+      clearPokemonData,
+      setPokemonData,
+    ]
+  );
+
+  useEffect(() => {
+    loadSinglePokemon(id);
+  }, [id, loadSinglePokemon]);
+
+  return { error, loading, loadSinglePokemon };
+};
