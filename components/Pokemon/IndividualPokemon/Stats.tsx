@@ -1,10 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
-
-import { usePokemonDetailStore } from '@/store/pokemonDetailStore';
-import { barColors } from '@/utils/barColors';
-import { capitalize } from '@/utils/capitalize';
+import { Colors } from "@/constants/Colors";
+import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
+import { barColors } from "@/utils/barColors";
+import { capitalize } from "@/utils/capitalize";
+import { StyleSheet, Text, useColorScheme, View } from "react-native";
 
 export const Stats = () => {
+  const colorScheme = useColorScheme();
+  const currentColors = Colors[colorScheme as keyof typeof Colors];
   const { currentPokemonData } = usePokemonDetailStore();
 
   return (
@@ -13,10 +15,14 @@ export const Stats = () => {
         return (
           <View key={item.stat.name} style={styles.block}>
             <View style={styles.blockTitle}>
-              <Text style={styles.statName}>{capitalize(item.stat.name)}</Text>
+              <Text style={[styles.statName, { color: currentColors.text }]}>
+                {capitalize(item.stat.name)}
+              </Text>
             </View>
             <View style={styles.blockInfo}>
-              <Text style={styles.number}>{item.base_stat}</Text>
+              <Text style={[styles.number, { color: currentColors.text }]}>
+                {item.base_stat}
+              </Text>
               <View style={styles.backgroundBar}>
                 <View style={[styles.bar, barColors(item.base_stat)]} />
               </View>
@@ -35,33 +41,33 @@ const styles = StyleSheet.create({
     marginBottom: 9,
   },
   block: {
-    flexDirection: 'row',
+    flexDirection: "row",
     paddingVertical: 3,
   },
   blockTitle: {
-    width: '30%',
+    width: "30%",
   },
   statName: {
-    color: '#fff',
-    fontWeight: 'bold',
+    color: "#fff",
+    fontWeight: "bold",
     fontSize: 12,
   },
   blockInfo: {
-    width: '70%',
-    flexDirection: 'row',
-    alignItems: 'center',
+    width: "70%",
+    flexDirection: "row",
+    alignItems: "center",
   },
   number: {
-    color: '#fff',
-    width: '12%',
+    color: "#fff",
+    width: "12%",
     fontSize: 12,
   },
   backgroundBar: {
-    backgroundColor: '#c0c0c0',
-    width: '88%',
+    backgroundColor: "#c0c0c0",
+    width: "88%",
     height: 6,
     borderRadius: 18,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   bar: {
     height: 6,

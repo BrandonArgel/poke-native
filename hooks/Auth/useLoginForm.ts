@@ -1,9 +1,9 @@
 import { useAuthStore } from "@/store/authStore";
 import { user, userDetails } from "@/utils/db/userDB";
 import { LoginFormInputs } from "@/utils/Schemas/loginSchema";
-import { showErrorMessage, showSuccessMessage } from "@/utils/showMessage";
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
+import Toast from "react-native-toast-message";
 
 export const useLoginForm = () => {
   const { setAuthData, clearAuthData } = useAuthStore();
@@ -16,14 +16,16 @@ export const useLoginForm = () => {
 
     if (username !== user.username || password !== user.password) {
       setError("El usuario o la contraseña no son correctos.");
-      showErrorMessage({
-        title: "El usuario o la contraseña no son correctos.",
+      Toast.show({
+        type: "error",
+        text1: "El usuario o la contraseña no son correctos.",
       });
       clearAuthData();
     } else {
       setAuthData(userDetails);
-      showSuccessMessage({
-        title: "Inicio de sesión exitoso",
+      Toast.show({
+        type: "success",
+        text1: "Inicio de sesión exitoso",
       });
       router.push("/pokedex");
     }

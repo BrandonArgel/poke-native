@@ -1,3 +1,4 @@
+import { SafeAreaViewContainer } from "@/containers/SafeAreaView";
 import { useSearchParams } from "expo-router/build/hooks";
 import {
   ActivityIndicator,
@@ -24,35 +25,35 @@ const Pokemon = () => {
     (state) => state.currentPokemonData
   );
 
-  if (loading) {
-    return (
-      <View>
-        <ActivityIndicator
-          size="small"
-          style={styles.Spinner}
-          color={"#DF0026"}
-        />
-      </View>
-    );
-  }
-
-  if (!loading && error && !pokemonData) {
-    return (
-      <View>
-        <Text style={styles.errorText}>
-          {"No se pudo cargar la información del Pokémon."}
-        </Text>
-      </View>
-    );
-  }
-
   return (
-    <ScrollView>
-      <Header />
-      <Background />
-      <Types />
-      <Stats />
-    </ScrollView>
+    <SafeAreaViewContainer>
+      {loading && (
+        <View>
+          <ActivityIndicator
+            size="small"
+            style={styles.Spinner}
+            color={"#DF0026"}
+          />
+        </View>
+      )}
+      {!loading && error && !pokemonData && (
+        <View>
+          <Text style={styles.errorText}>
+            {"No se pudo cargar la información del Pokémon."}
+          </Text>
+        </View>
+      )}
+      {!loading && pokemonData && (
+        <View>
+          <ScrollView>
+            <Header />
+            <Background />
+            <Types />
+            <Stats />
+          </ScrollView>
+        </View>
+      )}
+    </SafeAreaViewContainer>
   );
 };
 

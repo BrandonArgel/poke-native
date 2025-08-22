@@ -1,19 +1,18 @@
-import { SafeAreaView } from 'react-native';
-
-import { PokemonList } from '@/components/Pokemon/PokemonList';
-import { useLoadPokemons } from '@/hooks/useLoadPokemons';
+import { PokemonList } from "@/components/Pokemon/PokemonList";
+import { SafeAreaViewContainer } from "@/containers/SafeAreaView";
+import { useLoadPokemons } from "@/hooks/useLoadPokemons";
 
 export const Pokedex = () => {
   const { pokemons, loadPokemons, nextUrl } = useLoadPokemons();
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
+    <SafeAreaViewContainer>
       <PokemonList
         pokemons={pokemons}
         onLoad={loadPokemons}
         isThereNext={nextUrl}
       />
-    </SafeAreaView>
+    </SafeAreaViewContainer>
   );
 };
 

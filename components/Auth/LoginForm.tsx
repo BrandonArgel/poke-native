@@ -1,15 +1,24 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
-import { Button, StyleSheet, Text, TextInput, View } from "react-native";
-
+import { Colors } from "@/constants/Colors";
 import { useLoginForm } from "@/hooks/Auth/useLoginForm";
 import {
   initialValues,
   LoginFormInputs,
   loginSchema,
 } from "@/utils/Schemas/loginSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
+import {
+  Button,
+  StyleSheet,
+  Text,
+  TextInput,
+  useColorScheme,
+  View,
+} from "react-native";
 
 export const LoginForm = () => {
+  const colorScheme = useColorScheme();
+  const currentColors = Colors[colorScheme as keyof typeof Colors];
   const {
     control,
     handleSubmit,
@@ -23,14 +32,21 @@ export const LoginForm = () => {
 
   return (
     <View>
-      <Text style={styles.title}> Iniciar sesión </Text>
+      <Text style={[styles.title, { color: currentColors.text }]}>
+        {" "}
+        Iniciar sesión{" "}
+      </Text>
       <Controller
         control={control}
         name="username"
         render={({ field: { value, onChange, onBlur } }) => (
           <TextInput
             placeholder="Usuario"
-            style={styles.input}
+            placeholderTextColor={`${currentColors.text}AA`}
+            style={[
+              styles.input,
+              { borderColor: currentColors.text, color: currentColors.text },
+            ]}
             autoCapitalize="none"
             value={value}
             onChangeText={onChange}
@@ -49,7 +65,11 @@ export const LoginForm = () => {
         render={({ field: { value, onChange, onBlur } }) => (
           <TextInput
             placeholder="Contraseña"
-            style={styles.input}
+            placeholderTextColor={`${currentColors.text}AA`}
+            style={[
+              styles.input,
+              { borderColor: currentColors.text, color: currentColors.text },
+            ]}
             autoCapitalize="none"
             secureTextEntry={true}
             value={value}

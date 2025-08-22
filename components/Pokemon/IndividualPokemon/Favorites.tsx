@@ -1,16 +1,11 @@
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import { capitalize } from "@/utils/capitalize";
 import { getErrorMessage } from "@/utils/getErrorMessage";
-import {
-  showErrorMessage,
-  showMessage,
-  showSuccessMessage,
-  ToasterId,
-} from "@/utils/showMessage";
 import { UserDetailsType } from "@/utils/types/db/UserType";
 import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { useRouter } from "expo-router";
 import { StyleSheet, View } from "react-native";
+import Toast from "react-native-toast-message";
 
 interface FavoritesProps {
   authData: UserDetailsType | null;
@@ -37,16 +32,17 @@ export const Favorites = ({ authData }: FavoritesProps) => {
       try {
         removeFavorite(currentPokemonData);
 
-        showSuccessMessage({
-          title: `${pokemonName} ha sido eliminado de tus favoritos.`,
-          options: {
-            toasterId: ToasterId.Pokemon,
-          },
+        Toast.show({
+          type: "success",
+          text1: `${pokemonName} ha sido eliminado de tus favoritos.`,
+          position: "bottom",
         });
       } catch (error) {
-        showErrorMessage({
-          title: "Error al eliminar Pokemon de favoritos",
-          description: getErrorMessage(error),
+        Toast.show({
+          type: "error",
+          text1: "Error al eliminar Pokemon de favoritos",
+          text2: getErrorMessage(error),
+          position: "bottom",
         });
       }
     } else {
@@ -54,27 +50,27 @@ export const Favorites = ({ authData }: FavoritesProps) => {
       try {
         addFavorite(currentPokemonData);
 
-        showSuccessMessage({
-          title: `${pokemonName} ha sido añadido a tus favoritos.`,
-          options: {
-            toasterId: ToasterId.Pokemon,
-          },
+        Toast.show({
+          type: "success",
+          text1: `${pokemonName} ha sido añadido a tus favoritos.`,
+          position: "bottom",
         });
       } catch (error) {
-        showErrorMessage({
-          title: "Error al añadir Pokemon a favoritos",
-          description: getErrorMessage(error),
+        Toast.show({
+          type: "error",
+          text1: "Error al añadir Pokemon a favoritos",
+          text2: getErrorMessage(error),
+          position: "bottom",
         });
       }
     }
   };
 
   const handleLoginRedirect = () => {
-    showMessage({
-      title: "Debes iniciar sesión para añadir a favoritos",
-      options: {
-        toasterId: ToasterId.Pokemon,
-      },
+    Toast.show({
+      type: "info",
+      text1: "Debes iniciar sesión para añadir a favoritos",
+      position: "bottom",
     });
 
     router.push("/login");

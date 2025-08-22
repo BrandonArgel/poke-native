@@ -1,4 +1,5 @@
 import { PokemonCard } from "@/components/Pokemon/PokemonCard";
+import { SafeAreaViewContainer } from "@/containers/SafeAreaView";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import { FlatList, Platform, StyleSheet, View } from "react-native";
 
@@ -6,18 +7,20 @@ export const Favorites = () => {
   const { favorites } = usePokemonDetailStore();
 
   return (
-    <View style={{ flex: 1 }}>
-      <FlatList
-        data={favorites}
-        numColumns={2}
-        showsVerticalScrollIndicator={false}
-        keyExtractor={(pokemon) => String(pokemon.id)}
-        renderItem={({ item }) => (
-          <PokemonCard {...item} number={String(item.id)} />
-        )}
-        contentContainerStyle={styles.FlatListContentContainer}
-      />
-    </View>
+    <SafeAreaViewContainer>
+      <View style={{ flex: 1 }}>
+        <FlatList
+          data={favorites}
+          numColumns={2}
+          showsVerticalScrollIndicator={false}
+          keyExtractor={(pokemon) => String(pokemon.id)}
+          renderItem={({ item }) => (
+            <PokemonCard {...item} number={String(item.id)} />
+          )}
+          contentContainerStyle={styles.FlatListContentContainer}
+        />
+      </View>
+    </SafeAreaViewContainer>
   );
 };
 

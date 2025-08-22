@@ -37,7 +37,7 @@ const PokemonCard: React.FC<PokemonFinalData> = ({ ...PokemonFinalData }) => {
           )}
           <Text style={styles.PokemonText}>
             #{`${PokemonFinalData.order}`.padStart(3, "0")} {""}
-            <strong> {capitalize(PokemonFinalData.name)} </strong>
+            <Text style={styles.NameWrapper}>{capitalize(PokemonFinalData.name)}</Text>
           </Text>
         </View>
       </View>
@@ -82,6 +82,10 @@ const styles = StyleSheet.create({
     padding: 10,
     justifyContent: "center",
   },
+  NameWrapper: {
+    fontWeight: "700",
+  },
 });
 
 export { PokemonCard };
+

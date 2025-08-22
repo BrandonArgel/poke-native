@@ -1,5 +1,4 @@
 import { useColorScheme } from "@/hooks/useColorScheme";
-import { ToasterId } from "@/utils/showMessage";
 import {
   DarkTheme,
   DefaultTheme,
@@ -9,7 +8,7 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
-import { Toaster } from "sonner";
+import Toast from "react-native-toast-message";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -24,18 +23,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-      <Toaster
-        id={ToasterId.Global}
-        theme={colorScheme === "dark" ? "dark" : "light"}
-        position="top-right"
-        richColors
-      />
-      <Toaster
-        id={ToasterId.Pokemon}
-        theme={colorScheme === "dark" ? "dark" : "light"}
-        position="bottom-right"
-        richColors
-      />
+      <Toast />
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen

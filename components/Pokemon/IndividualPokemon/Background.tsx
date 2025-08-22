@@ -1,8 +1,7 @@
-import { Image, SafeAreaView, StyleSheet, Text, View } from "react-native";
-
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import { capitalize } from "@/utils/capitalize";
 import { getColourByPokemonType } from "@/utils/getColorByPokemonType";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 export const Background = () => {
   const { currentPokemonData } = usePokemonDetailStore();
@@ -15,21 +14,22 @@ export const Background = () => {
   return (
     <>
       <View style={bgStyles} />
-      <SafeAreaView style={styles.safeArea}>
-        <View style={styles.imageContainer}>
-          <View style={styles.pseudoBeforeShadow} />
-          <Image
-            source={{ uri: currentPokemonData?.image }}
-            style={styles.image}
-          />
-        </View>
-        <View style={styles.header}>
-          <Text style={styles.name}>
-            #{`${currentPokemonData?.order}`.padStart(3, "0")}
-            <strong> {capitalize(currentPokemonData?.name || "")} </strong>
+      <View style={styles.imageContainer}>
+        <View style={styles.pseudoBeforeShadow} />
+        <Image
+          source={{ uri: currentPokemonData?.image }}
+          style={styles.image}
+        />
+      </View>
+      <View style={styles.header}>
+        <Text style={styles.name}>
+          #{`${currentPokemonData?.order}`.padStart(3, "0")}
+          <Text style={styles.nameText}>
+            {" "}
+            {capitalize(currentPokemonData?.name || "")}{" "}
           </Text>
-        </View>
-      </SafeAreaView>
+        </Text>
+      </View>
     </>
   );
 };
@@ -71,6 +71,9 @@ const styles = StyleSheet.create({
   name: {
     color: "#fff",
     fontSize: 21,
+  },
+  nameText: {
+    fontWeight: "700",
   },
   Background: {
     width: "100%",
